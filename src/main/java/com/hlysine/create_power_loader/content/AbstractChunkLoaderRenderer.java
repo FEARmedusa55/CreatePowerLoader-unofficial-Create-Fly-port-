@@ -9,7 +9,6 @@ import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
 import com.zurrtum.create.client.catnip.render.CachedBuffers;
 import com.zurrtum.create.client.catnip.render.SuperByteBufferRenderState;
 import com.zurrtum.create.client.content.kinetics.base.KineticBlockEntityRenderer;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationManager;
 import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
 import com.zurrtum.create.client.foundation.virtualWorld.VirtualRenderWorld;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -28,9 +27,8 @@ import org.jspecify.annotations.Nullable;
  * Ported from the classic {@code renderSafe(BlockEntity, float, PoseStack, MultiBufferSource, int, int)}
  * pattern to the new extract-then-submit renderer split: {@link #extractRenderState} bakes both the shaft
  * half and the core into {@link SuperByteBufferRenderState}s on the render state object, and {@link #submit}
- * just replays them. If {@link VisualizationManager} reports this world uses Flywheel visualization and no
- * Flywheel Visual is registered for this block entity type (we don't register one), extraction is skipped
- * entirely and nothing renders here - matching how the un-visualized fallback path already worked upstream.
+ * just replays them. No Flywheel Visual is registered for these block entities, so this renderer
+ * draws them whether or not Flywheel is in use.
  */
 public abstract class AbstractChunkLoaderRenderer<T extends AbstractChunkLoaderBlockEntity>
         extends KineticBlockEntityRenderer<T, AbstractChunkLoaderRenderer.ChunkLoaderRenderState> {
@@ -55,10 +53,6 @@ public abstract class AbstractChunkLoaderRenderer<T extends AbstractChunkLoaderB
             @Nullable CrumblingOverlay crumblingOverlay
     ) {
         Level world = be.getLevel();
-        state.support = VisualizationManager.supportsVisualization(world);
-        if (state.support) {
-            return;
-        }
         updateBaseRenderState(be, state, world, crumblingOverlay);
 
         Direction direction = state.blockState.getValue(BlockStateProperties.FACING);
@@ -109,7 +103,10 @@ public abstract class AbstractChunkLoaderRenderer<T extends AbstractChunkLoaderB
 
     @Override
     public void submit(ChunkLoaderRenderState state, PoseStack matrices, SubmitNodeCollector queue, CameraRenderState cameraState) {
-        super.submit(state, matrices, queue, cameraState);
+        // Not super.submit: the shaft is already rotated, and the parent would rotate it again.
+        if (state.model != null) {
+            state.model.submit(matrices, queue);
+        }
         if (state.core != null) {
             state.core.submit(matrices, queue);
         }

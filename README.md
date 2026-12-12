@@ -1,3 +1,17 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work (code changes, data conversion and test runs) was done by **Claude**, an AI model by
+> Anthropic, directed by the owner of this repository. Treat the code as AI-written: it has not had a
+> line-by-line human review.
+>
+> It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
+>
+> - **Started from:** [Ibatic/create_fly_power_loader](https://github.com/Ibatic/create_fly_power_loader) (Minecraft 26.2), a port of [hlysine/create_power_loader](https://github.com/hlysine/create_power_loader)
+> - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; fixed loader parts that did not draw
+> - **Testing:** chunk loading checked on a test server; the owner has tried it in game
+> - **License:** MIT, as before (see `LICENSE`)
+> - **Modified:** December 2026
+
 <div align="center">
 
 <img src="https://github.com/user-attachments/assets/adad0c7e-d871-4870-b325-65a5a1e4b3d6" width="120">

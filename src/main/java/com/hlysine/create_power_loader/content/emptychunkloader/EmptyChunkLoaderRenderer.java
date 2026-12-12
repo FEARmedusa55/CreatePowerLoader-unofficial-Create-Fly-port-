@@ -5,7 +5,10 @@ import com.zurrtum.create.client.catnip.render.CachedBuffers;
 import com.zurrtum.create.client.catnip.render.SuperByteBuffer;
 import com.zurrtum.create.client.content.kinetics.base.KineticBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
@@ -17,6 +20,25 @@ public class EmptyChunkLoaderRenderer
 
     public EmptyChunkLoaderRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
+    }
+
+    /** The parent draws nothing while Flywheel is in use, and no Flywheel Visual exists for this block. */
+    @Override
+    public void extractRenderState(
+            EmptyChunkLoaderBlockEntity be,
+            KineticRenderState state,
+            float tickProgress,
+            Vec3 cameraPos,
+            ModelFeatureRenderer.CrumblingOverlay crumblingOverlay
+    ) {
+        Level world = be.getLevel();
+        updateBaseRenderState(be, state, world, crumblingOverlay);
+        state.angle = getDegrees(state.axis, be, state, world);
+        state.model = getRotatedModel(be, state)
+                .cardinalLighting(state.cardinalLighting)
+                .light(state.lightCoords)
+                .color(state.color)
+                .extractRenderState();
     }
 
     @Override

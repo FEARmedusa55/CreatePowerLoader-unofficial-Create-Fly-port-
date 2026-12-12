@@ -23,7 +23,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation files("libs/create-fly-26.2-rc-2-6.0.9-1.jar")
+    implementation "maven.modrinth:create-fly:26.3-6.0.9-3"
 }
 
 processResources {
@@ -42,4 +42,9 @@ tasks.withType(JavaCompile).configureEach {
 java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
+}
+
+// MIT requires the notice to travel with the jar.
+tasks.named('jar') {
+    from 'LICENSE'
 }

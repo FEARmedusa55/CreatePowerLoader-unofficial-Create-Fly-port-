@@ -5,7 +5,6 @@ import com.hlysine.create_power_loader.content.trains.TrainChunkLoader;
 import com.zurrtum.create.content.trains.entity.Train;
 import com.zurrtum.create.content.trains.graph.DimensionPalette;
 import com.zurrtum.create.content.trains.graph.TrackGraph;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
@@ -58,10 +57,10 @@ public class TrainMixin implements CPLTrain {
     }
 
     @Inject(
-            method = "tick(Lnet/minecraft/world/level/Level;)V",
+            method = "tick(Lnet/minecraft/server/level/ServerLevel;)V",
             at = @At("RETURN")
     )
-    private void cpl$tick(Level level, CallbackInfo ci) {
+    private void cpl$tick(net.minecraft.server.level.ServerLevel level, CallbackInfo ci) {
         getLoader().tick(level);
     }
 }

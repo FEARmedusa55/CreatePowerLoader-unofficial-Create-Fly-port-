@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_power_loader:crafting/empty_andesite_chunk_loader"
+        "recipes": "create_power_loader:crafting/empty_andesite_chunk_loader"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

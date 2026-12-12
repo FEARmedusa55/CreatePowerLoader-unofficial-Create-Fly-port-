@@ -28,7 +28,7 @@
   },
   "depends": {
     "fabricloader": "*",
-    "minecraft": ">=26.2- <26.3-",
-    "create": ">=6.0.9-1"
+    "minecraft": ">=26.3- <26.4-",
+    "create": ">=6.0.9-3 <6.1.0"
   }
 }
