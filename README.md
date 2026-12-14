@@ -9,6 +9,7 @@
 > - **Started from:** [Ibatic/create_fly_power_loader](https://github.com/Ibatic/create_fly_power_loader) (Minecraft 26.2), a port of [hlysine/create_power_loader](https://github.com/hlysine/create_power_loader)
 > - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; fixed loader parts that did not draw
 > - **Testing:** chunk loading checked on a test server; the owner has tried it in game
+> - **Art:** the original mod's. No texture matched Create's in a pixel check.
 > - **License:** MIT, as before (see `LICENSE`)
 > - **Modified:** December 2026
 
